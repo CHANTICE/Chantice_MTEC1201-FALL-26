@@ -1,10 +1,15 @@
 /*Chantice Fields
 Final Project
+Completed:
+Image editing--Some issues with sizing and placement of images.
+Was able to fix the issue with the sky background image. 
+Other needed to be resized so they would be in the proper position.
+I began to add arrays but not quite sure how I will apply them.
 
--Need to come up with a proper title
--Is there music or sound that is a similar theme?
--I began to add arrays but not quite sure how I will apply them.
--Still need to create classes and scenes.
+Still need to:
+-Come up with a proper title
+-Add music if there is music or sound that is a similar theme?
+-Create classes and scenes.
 -Considering changing the first scene to the grids so the user can select the scene they'd like to see next.
 
 */
