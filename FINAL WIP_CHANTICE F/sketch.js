@@ -145,13 +145,13 @@ image(cloud[0], clouds5X, clouds5Y, width , height);
 
 
 tint(255,0,0, 100);
-image(cloud[1], clouds1X, clouds1Y, width*1.5, height*1.5);
+image(cloud[1], clouds1X, clouds1Y, width*random(0.5, 1.5), height*1.5);
 image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
 
 tint(255)
 image(cloud[3], xPos, clouds3Y, width, height);
 
-image(cloud[4], clouds4X, clouds4Y, width, height);
+image(cloud[4], clouds4X, clouds4Y, width*random, height);
 // image(eye[1], 0, 0, width, height);
 // image(eye[2], 0, 0, width, height);
 // image(eye[0], mouseX, mouseY, width, height);
