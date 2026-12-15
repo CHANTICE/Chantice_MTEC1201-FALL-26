@@ -17,9 +17,11 @@ Still need to:
 
 let imgs = [];
 let eye = [];
+let imgOffset = 0;
 
 let cloud = [];
 let whichCloud = 0;
+
 
 let currentTime = 0;
 let timer1 = 3000; 
@@ -39,21 +41,18 @@ let myfont;
 let img;
 let imgShader;
 
-//let xPos = -250;
+
+let xPos = -250;
 let clouds1; let clouds4; let clouds5;
 let clouds2; let clouds3;
 
-//Global variables for left cloud positions
-//let clouds1X = 75; let  clouds4X = 500; let clouds2X = 250;
-//let clouds1Y = 280; let clouds4Y = 280; let clouds2Y = 275; 
-
-let clouds1X = -200; let  clouds4X = 0; let clouds2X = -250;
-let clouds1Y = 280; let clouds4Y = 280; let clouds2Y = 275; 
 
 
-//Global variables for right cloud positions
-//let clouds3X = 450; let clouds5X = 925;
-//let clouds3Y = 30;  let clouds5Y = 450;
+let clouds1X = 300; let  clouds4X = 0; let clouds2X = 0;
+let clouds1Y = 150; let clouds4Y = 280; let clouds2Y = 40; 
+
+
+
 
 let clouds3X = 1000; let clouds5X = 1000;
 let clouds3Y = 30;  let clouds5Y = 450;
@@ -83,38 +82,36 @@ let catGrowth = 0.01;
 let catSwitch = false
 
 
-//Global variables for ellipse size and position
-let elllipseSize;
-let ellipseWidth = 200; let ellipseHeight = 35;
-let ellipseX = 400; let ellipseY = 600;
 
-let textX = 485;
-let textMove = 1;
 
 async function setup() 
 {    
     createCanvas(992, 550);
     rectMode(CENTER);
-   // imageMode (CENTER);
 
    
     myfont = await loadFont("assets/HENNYPENNY-REGULAR.TTF");
     textFont(myfont);
-    textSize(30);
+textSize(30);  
      
        //FIXED IMAGES
     imgs[0] = await loadImage("assets/sky.png");
     imgs[1] = await loadImage("assets/picture frame.png")
+    imgs[2] = await loadImage("assets/cat.png");
   
-    //table = await loadImage("assets/table.png");
 
-     cloud[1] = await loadImage("assets/clouds1.png");
+
+    cloud[1] = await loadImage("assets/clouds1.png");
     cloud[2] = await loadImage("assets/clouds2.png");
      cloud[4] = await loadImage("assets/clouds4.png");
+
+     
    
     
   cloud[3] = await loadImage("assets/clouds3.png");
   cloud[0] = await loadImage("assets/clouds5.png");
+
+  let positionCloud =  0;
 
   
 
@@ -129,14 +126,107 @@ async function setup()
 function draw() 
 {
 background(255);
+//imageMode(CENTER);
 
-fill(78, 159, 191, 165); 
+//fill(78, 159, 191, 165); 
 
 
 image(imgs[0], 0,0,992, 550);
 
-text("oN cLoUd niNe...", 485, height/2);
 
+
+//text("iMaGInE", 485, height/2);
+//text("dAre tO DrEAm...", 485, height/2);
+//text("oN cLoUd niNe...", 485, height/2);
+
+
+
+image(cloud[0], clouds5X, clouds5Y, width , height);
+
+
+tint(255,0,0, 100);
+image(cloud[1], clouds1X, clouds1Y, width*1.5, height*1.5);
+image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
+
+tint(255)
+image(cloud[3], xPos, clouds3Y, width, height);
+
+image(cloud[4], clouds4X, clouds4Y, width, height);
+// image(eye[1], 0, 0, width, height);
+// image(eye[2], 0, 0, width, height);
+// image(eye[0], mouseX, mouseY, width, height);
+
+image(imgs[1], 0,0,992, 550);
+//image(imgs[2], mouseX, mouseY, catSize/2, catSize/2);
+
+//  titlePage();
+
+//      if(scene01Switch == true)
+//       {
+//         scene01();
+//       }
+
+//       if(scene02Switch == true)
+//       {
+//         scene02();
+//       }
+
+//       if(scene03Switch == true)
+//       {
+//         scene03();
+//       }
+
+
+
+}
+
+
+function instructionsPage()
+
+{  
+image(cloud[0], clouds5X, clouds5Y, width , height);
+image(cloud[1], clouds1X, clouds1Y, width*1.5, height*1.5);
+image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
+image(cloud[3], clouds3X, clouds3Y, width, height);
+image(cloud[4], clouds4X, clouds4Y, width, height);
+
+let label ="InStRuCTiOnS";
+let title = "oN cLoUd niNe...";
+let x = width/2 - textWidth(label)/2;
+let y = height/2 -50;
+let w = textWidth(label);
+let tx = width/2;
+let ty = 100;
+let c = get(tx, ty);
+
+textSize(30);
+fill(c);
+text(title, clouds2X+textWidth(title)/2, clouds2Y+textWidth(title)/2);
+
+
+  textSize(24);
+  text(label, x,y);
+ stroke(c);
+  strokeWeight(4);
+  line(x, y + 6, x + w, y + 6);
+
+ 
+
+//fill (c);
+noStroke();
+//strokeWeight(0);
+
+text("Press:", x, y + 50);
+text("'1' for Scene 1", 485, y + 50);
+text("'2' for Scene 2", 485, y + 100);
+text("'3' for Scene 3", 485, y + 150);
+text("SPACE to view instructions", 485, y + 200);
+text("'R' to restart", 485, y + 250);
+ 
+ }
+
+ function scene01()
+ {
 image(cloud[0], 100, 100, width , height);
 image(cloud[1], 10,10, width, height);
 image(cloud[2], 10,10, width, height);
@@ -144,12 +234,8 @@ image(cloud[3], 10,10, width, height);
 image(cloud[4], 10,10, width, height);
 image(eye[1], 0, 0, width, height);
 image(eye[2], 0, 0, width, height);
-image(eye[0], 0, 0, width, height);
-
-image(imgs[1], 0,0,992, 550);
-}
-
-
+image(eye[0], mouseX, mouseY, width, height);
+ }
 
 
   
