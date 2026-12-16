@@ -23,18 +23,7 @@ let cloud = [];
 let whichCloud = 0;
 
 
-let currentTime = 0;
-let timer1 = 3000; 
-let timer2 = 5000; 
-
-
-let angle = 0;
-let radius = 100;
-
 let scene = 1;
-let scene01Switch;
-let scene02Switch;
-let scene03Switch;
 
 let myfont;
 
@@ -43,8 +32,10 @@ let imgShader;
 
 
 let xPos = -250;
-let clouds1; let clouds4; let clouds5;
-let clouds2; let clouds3;
+
+let cloudsX = [300,0, 556, 0, 556 ];
+let cloudsY = [150, 40, 30, 280, 450];
+
 
 
 
@@ -52,9 +43,7 @@ let clouds1X = 300; let  clouds4X = 0; let clouds2X = 0;
 let clouds1Y = 150; let clouds4Y = 280; let clouds2Y = 40; 
 
 
-
-
-let clouds3X = 1000; let clouds5X = 1000;
+let clouds3X = 556; let clouds5X = 556;
 let clouds3Y = 30;  let clouds5Y = 450;
 
 let eyeL; let eyeR; 
@@ -90,30 +79,26 @@ async function setup()
     rectMode(CENTER);
 
    
-    myfont = await loadFont("assets/HENNYPENNY-REGULAR.TTF");
-    textFont(myfont);
+myfont = await loadFont("assets/HENNYPENNY-REGULAR.TTF");
+textFont(myfont);
 textSize(30);  
+
+ stormy1 = new Cloud(cloudsX[0], cloudsY[0], 500, cloud[0]);
      
        //FIXED IMAGES
     imgs[0] = await loadImage("assets/sky.png");
     imgs[1] = await loadImage("assets/picture frame.png")
     imgs[2] = await loadImage("assets/cat.png");
   
-
-
     cloud[1] = await loadImage("assets/clouds1.png");
     cloud[2] = await loadImage("assets/clouds2.png");
      cloud[4] = await loadImage("assets/clouds4.png");
 
-     
-   
     
   cloud[3] = await loadImage("assets/clouds3.png");
   cloud[0] = await loadImage("assets/clouds5.png");
 
-  let positionCloud =  0;
-
-  
+ 
 
      eye[1] = await loadImage("assets/eyeLeft1.png");
      eye[2]= await loadImage("assets/eyeRight1.png");
@@ -132,6 +117,7 @@ background(255);
 
 
 image(imgs[0], 0,0,992, 550);
+instructionsPage();
 
 
 
@@ -141,49 +127,67 @@ image(imgs[0], 0,0,992, 550);
 
 
 
-image(cloud[0], clouds5X, clouds5Y, width , height);
 
-
-tint(255,0,0, 100);
-image(cloud[1], clouds1X, clouds1Y, width*random(0.5, 1.5), height*1.5);
-image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
-
-tint(255)
-image(cloud[3], xPos, clouds3Y, width, height);
-
-image(cloud[4], clouds4X, clouds4Y, width*random, height);
 // image(eye[1], 0, 0, width, height);
 // image(eye[2], 0, 0, width, height);
 // image(eye[0], mouseX, mouseY, width, height);
 
 image(imgs[1], 0,0,992, 550);
-//image(imgs[2], mouseX, mouseY, catSize/2, catSize/2);
 
-//  titlePage();
+if (scene == 0)
+{
+   image(imgs[0], 0,0,992, 550);
+   instructionsPage();
+}
+else if (scene == 1)
+{
+   background(255);
+   scene01();
+}
+else if (scene == 2)
+{
+   image(imgs[0], 0,0,992, 550);
+   stormy1.display();
 
-//      if(scene01Switch == true)
-//       {
-//         scene01();
-//       }
+   stormy1.moveMouse();
 
-//       if(scene02Switch == true)
-//       {
-//         scene02();
-//       }
-
-//       if(scene03Switch == true)
-//       {
-//         scene03();
-//       }
+}
+else if (scene == 3)
+{
+   background(255);
+   text("Scene 3", 50, 50);
+}
 
 
+if(scene == 1)
+{
+   //increase distance between "eyes"
+
+   eyeDistance += 1;
+   if (eyeDistance > 0)
+   {
+      eyeDistance = 0;
+   }
+   print(eyeDistance);
 
 }
 
+}
+
+function mousePressed()
+{
+   scene++;
+   if (scene >maxSceneNumber)
+   {
+      scene = 0;
+   }
+}
 
 function instructionsPage()
 
 {  
+image(imgs[0], 0,0,992, 550);
+image(imgs[1], 0,0,992, 550);
 image(cloud[0], clouds5X, clouds5Y, width , height);
 image(cloud[1], clouds1X, clouds1Y, width*1.5, height*1.5);
 image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
@@ -210,8 +214,6 @@ text(title, clouds2X+textWidth(title)/2, clouds2Y+textWidth(title)/2);
   strokeWeight(4);
   line(x, y + 6, x + w, y + 6);
 
- 
-
 //fill (c);
 noStroke();
 //strokeWeight(0);
@@ -227,6 +229,7 @@ text("'R' to restart", 485, y + 250);
 
  function scene01()
  {
+   image(imgs[0], 0,0,992, 550);
 image(cloud[0], 100, 100, width , height);
 image(cloud[1], 10,10, width, height);
 image(cloud[2], 10,10, width, height);
@@ -237,5 +240,41 @@ image(eye[2], 0, 0, width, height);
 image(eye[0], mouseX, mouseY, width, height);
  }
 
+  
+ function scene01()
+  {
+    image(cloud[0], clouds5X, clouds5Y, width , height);
 
+
+tint(255,0,0, 100);
+image(cloud[1], clouds1X, clouds1Y, width*random(0.5, 1.5), height*1.5);
+image(cloud[2], clouds2X, clouds2Y, width*1.1, height*1.1);
+
+tint(255)
+image(cloud[3], xPos, clouds3Y, width, height);
+
+image(cloud[4], clouds4X, clouds4Y, width*random, height);
+  }
+
+  class Cloud 
+{
+  constructor(x, y, size, image) 
+  {
+    this.x = x;
+    this.y = y;
+    this.size = size;
+    this.image = image;
+  }
+
+  display() 
+  {
+    image(this.image, this.x, this.y, this.size, this.size);
+  }
+
+  moveMouse()
+  {
+   this.x = mouseX;
+   this.y = mouseY;
+  }
+}
   
