@@ -1,6 +1,7 @@
 /*Chantice Fields
 Final Project
 
+Image sizes are based on the size of the orignal image and canvas which made it challenging to position. 
 
 */
 
@@ -36,16 +37,16 @@ let pupilMove = 2;
 let pupilSwitch = false
 
 //Cat Details
-let cat;
-let catOffset = 0
-let catX = 0;
-let catY = 0;
-let catMove = 2;
-let catSize;
-let catScale = 0.05;
-let catMax = catScale <= 1;
-let catGrowth = 0.01;
-let catSwitch = false
+// let cat;
+// let catOffset = 0
+// let catX = 0;
+// let catY = 0;
+// let catMove = 2;
+// let catSize;
+// let catScale = 0.05;
+// let catMax = catScale <= 1;
+// let catGrowth = 0.01;
+// let catSwitch = false
 
 let eyeDistance = 0;
 
@@ -60,7 +61,7 @@ myfont = await loadFont("assets/HENNYPENNY-REGULAR.TTF");
 textFont(myfont);
 textSize(30);  
 
-// stormy1 = new Cloud(cloudsX[0], cloudsY[0], 500, cloud[0]);
+
      
        //FIXED IMAGES
     imgs[0] = await loadImage("assets/sky.png");
@@ -89,27 +90,9 @@ function draw()
 {
 background(255);
 
-//fill(78, 159, 191, 165); 
+
 instructionsPage();
 
-// image(imgs[0], 0,0,992, 550);
-// image(imgs[1], 0,0,992, 550);
-// scene02();
-
-
-
-
-
-//text("iMaGInE", 485, height/2);
-//text("dAre tO DrEAm...", 485, height/2);
-//text("oN cLoUd niNe...", 485, height/2);
-
-
-
-
-// image(eye[1], 0, 0, width, height);
-// image(eye[2], 0, 0, width, height);
-// image(eye[0], mouseX, mouseY, width, height);
 
 if (scene == 0)
 {
